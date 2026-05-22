@@ -387,9 +387,142 @@
             resize: vertical;
             margin-bottom: 10px;
         }
+
+        /* ===== LOGIN OVERLAY ===== */
+        #loginOverlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, var(--success), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-box p {
+            opacity: 0.7;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+
+        .login-field {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .login-field label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .login-field input {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .login-field input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s, transform 0.2s;
+            letter-spacing: 0.05em;
+        }
+
+        .login-btn:hover {
+            background: #3a56d4;
+            transform: translateY(-2px);
+        }
+
+        .login-error {
+            display: none;
+            background: rgba(247, 37, 133, 0.2);
+            border: 1px solid rgba(247, 37, 133, 0.5);
+            color: var(--warning);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .login-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        #appContent {
+            display: none;
+        }
     </style>
 </head>
 <body>
+    <!-- LOGIN OVERLAY -->
+    <div id="loginOverlay">
+        <div class="login-box">
+            <div class="login-icon">🔐</div>
+            <h2>Acceso Privado</h2>
+            <p>Ingresa tus credenciales para continuar</p>
+
+            <div class="login-field">
+                <label>Usuario</label>
+                <input type="text" id="loginUser" placeholder="Ingresa tu usuario" autocomplete="username">
+            </div>
+            <div class="login-field">
+                <label>Contraseña</label>
+                <input type="password" id="loginPass" placeholder="Ingresa tu contraseña" autocomplete="current-password">
+            </div>
+
+            <button class="login-btn" id="loginBtn">Entrar</button>
+            <div class="login-error" id="loginError">
+                ❌ Usuario o contraseña incorrectos. Intenta de nuevo.
+            </div>
+        </div>
+    </div>
+
+    <!-- APP CONTENT -->
+    <div id="appContent">
     <div class="container">
         <header>
             <h1>Conversor de Voz a Texto</h1>
@@ -504,9 +637,39 @@
             <p>Conversor de Voz a Texto con Navegador Integrado | Flujo de trabajo simplificado</p>
         </div>
     </div>
+    </div> <!-- /appContent -->
 
     <script>
-        // Elementos DOM principales
+        // ===== LOGIN =====
+        const VALID_USER = 'alejo890830';
+        const VALID_PASS = 'escobar08';
+
+        const loginOverlay = document.getElementById('loginOverlay');
+        const appContent   = document.getElementById('appContent');
+        const loginBtn     = document.getElementById('loginBtn');
+        const loginUser    = document.getElementById('loginUser');
+        const loginPass    = document.getElementById('loginPass');
+        const loginError   = document.getElementById('loginError');
+
+        function doLogin() {
+            if (loginUser.value === VALID_USER && loginPass.value === VALID_PASS) {
+                loginOverlay.style.display = 'none';
+                appContent.style.display = 'block';
+                loginError.style.display = 'none';
+            } else {
+                loginError.style.display = 'block';
+                loginPass.value = '';
+                loginPass.focus();
+                loginOverlay.querySelector('.login-box').style.animation = 'none';
+                setTimeout(() => loginUser.focus(), 100);
+            }
+        }
+
+        loginBtn.addEventListener('click', doLogin);
+        loginPass.addEventListener('keypress', e => { if (e.key === 'Enter') doLogin(); });
+        loginUser.addEventListener('keypress', e => { if (e.key === 'Enter') loginPass.focus(); });
+
+        // ===== ELEMENTOS DOM PRINCIPALES =====
         const recordBtn = document.getElementById('recordBtn');
         const stopBtn = document.getElementById('stopBtn');
         const copyToAIBtn = document.getElementById('copyToAIBtn');
