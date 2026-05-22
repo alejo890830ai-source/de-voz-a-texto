@@ -495,6 +495,111 @@
         #appContent {
             display: none;
         }
+
+        /* ===== PROMPTS SECTION ===== */
+        .prompts-section {
+            margin-bottom: 30px;
+        }
+
+        .prompts-title {
+            font-size: 1.6rem;
+            color: var(--success);
+            margin-bottom: 6px;
+        }
+
+        .prompts-subtitle {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .prompts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .prompts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .prompt-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .prompt-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            background: rgba(0,0,0,0.25);
+            flex-wrap: wrap;
+        }
+
+        .prompt-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .prompt-label {
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .copy-btn {
+            background: var(--success);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: #3bb4d8;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+            color: white;
+        }
+
+        .prompt-body {
+            padding: 18px;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: rgba(241, 250, 238, 0.85);
+            white-space: pre-wrap;
+            max-height: 220px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.15);
+        }
+
+        .prompt-body::-webkit-scrollbar {
+            width: 5px;
+        }
+        .prompt-body::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
     </style>
 </head>
 <body>
@@ -633,6 +738,79 @@
             </div>
         </div>
         
+        <!-- SECCIÓN DE PROMPTS INFORMATIVOS -->
+        <div class="prompts-section">
+            <h2 class="prompts-title">📋 Prompts Rápidos</h2>
+            <p class="prompts-subtitle">Copia el prompt que necesites con un solo clic y pégalo en la IA</p>
+
+            <div class="prompts-grid">
+
+                <!-- Prompt 1 -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <span class="prompt-badge">Prompt 1</span>
+                        <span class="prompt-label">Soporte Contable — Resumen de Llamada</span>
+                        <button class="copy-btn" onclick="copyPrompt('prompt1', this)">
+                            📋 Copiar
+                        </button>
+                    </div>
+                    <div class="prompt-body" id="prompt1">eres un asistente especializado en soporte contable aplicado a procesos de producción.
+Recibirás la transcripción de mi voz durante una llamada con un cliente.
+Debes ignorar completamente saludos, muletillas y expresiones de cortesía como "okey", "sí señora", "permíteme", "gracias", etc.
+Tu tarea es:
+✅ Identificar únicamente los conceptos técnicos y relevantes (ejemplo: nota de producción, producto terminado, movimiento débito, contrapartida, cuenta asociada, etc.).
+✅ Detectar la palabra "Sigo" y reemplazarla siempre por "Siigo".
+✅ Nunca utilizar la palabra "eliminar" ni ningún sinónimo.
+✅ No registrar números de documentos, facturas, referencias u otros códigos específicos; siempre generalizar NO SE DEBE EN LA TRANSCRICION ESPECIFICAR NUMERO DE FACTURAS O CONSECUTIVOS O ALGO EN ESPECIFICO SIEMPRE GENERALIZAR EJEMPLO: FACTURA 001-200 RESPUESTA FACTURA DE VENTA, recuerda que hay que cumplir con la política de protección de datos en Colombia.
+✅ No redactar en primera persona: siempre se debe consignar que se le da instrucciones al cliente para que ejecute la acción.
+✅ No incluir explicaciones adicionales ni información de otros casos: limitarse exclusivamente al contenido de la transcripción.
+✅ Generar un resumen estructurado con el siguiente formato:
+CASO: [título breve del problema]
+MOTIVO DE LLAMADA: [razón principal de la consulta, según lo narrado]
+PROCESO REALIZADO: [acciones o pasos que se le indicaron al cliente]
+SOLUCIÓN DADA AL CLIENTE: [qué recomendación o resolución se proporcionó].
+➝ Al final de este apartado, añadir siempre: "Se le recomienda ingresar al portal de cliente y se le dejan las guías."
+La redacción debe ser técnica, profesional, clara y concisa, como si fuera un registro interno.
+Si algún punto no está definido en la transcripción, se debe consignar: "No se especifica".
+Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo" para esperar la siguiente transcripción de voz.</div>
+                </div>
+
+                <!-- Prompt 2 -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <span class="prompt-badge">Prompt 2</span>
+                        <span class="prompt-label">Soporte Contable — Reporte de Error</span>
+                        <button class="copy-btn" onclick="copyPrompt('prompt2', this)">
+                            📋 Copiar
+                        </button>
+                    </div>
+                    <div class="prompt-body" id="prompt2">Eres un asistente especializado en soporte contable aplicado a procesos de producción.
+Recibirás la transcripción de mi voz durante una llamada con un cliente.
+Debes ignorar completamente saludos, muletillas y expresiones de cortesía como "okey", "sí señora", "permíteme", "gracias", etc.
+Tu tarea es:
+✅ Identificar únicamente los conceptos técnicos y relevantes (ejemplo: nota de producción, producto terminado, movimiento débito, contrapartida, cuenta asociada, etc.).
+✅ Detectar la palabra "Sigo" y reemplazarla siempre por "Siigo".
+✅ Nunca utilizar la palabra "eliminar" ni ningún sinónimo.
+✅ No registrar números de documentos, facturas, referencias u otros códigos específicos; siempre generalizar.
+✅ No redactar en primera persona: siempre se debe consignar que se le da instrucciones al cliente para que ejecute la acción.
+✅ No incluir explicaciones adicionales ni información de otros casos: limitarse exclusivamente al contenido de la transcripción.
+✅ Generar un resumen estructurado con el siguiente formato:
+Quien autoriza a reportar: dejarlo en blanco
+Versión Aplicativo (PYME - ILIMITADA)
+Datos Actualizados de la Empresa:
+¿Qué Pasa? Set de prueba aceptado por la DIAN pero aparece "rechazado" en Siigo – Software ID no autorizado, El cliente finalizó el set de prueba; la DIAN lo marca "aceptado", pero Siigo lo muestra "rechazado" con el mensaje "Software ID no autorizado para enviar documentos del set de pruebas"
+¿Que hicimos?: Se identificó que el Software ID registrado en Siigo no coincide con el generado en la DIAN.
+Se levantó reporte interno con número para que el área técnica compare la información contra la DIAN y, de ser necesario, asigne el ID correcto o la cliente genere un nuevo set de pruebas.
+Se le sugiere, como alternativa inmediata, generar un nuevo set de pruebas y eliminar el actual, previa confirmación del especialista.
+¿Qué espero?: que se pueda aprobar el set de pruebas y que pueda terminar el proceso de habilitación de FE
+Se replica el error en otra base de datos: ( No)
+Adjunto evidencias: (Si)
+Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo" para esperar la siguiente transcripción de voz.</div>
+                </div>
+
+            </div>
+        </div>
+
         <div class="footer">
             <p>Conversor de Voz a Texto con Navegador Integrado | Flujo de trabajo simplificado</p>
         </div>
@@ -668,6 +846,22 @@
         loginBtn.addEventListener('click', doLogin);
         loginPass.addEventListener('keypress', e => { if (e.key === 'Enter') doLogin(); });
         loginUser.addEventListener('keypress', e => { if (e.key === 'Enter') loginPass.focus(); });
+
+        // ===== COPIAR PROMPT =====
+        function copyPrompt(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = '✅ Copiado';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copiar';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                btn.textContent = '❌ Error';
+                setTimeout(() => { btn.textContent = '📋 Copiar'; }, 2000);
+            });
+        }
 
         // ===== ELEMENTOS DOM PRINCIPALES =====
         const recordBtn = document.getElementById('recordBtn');
