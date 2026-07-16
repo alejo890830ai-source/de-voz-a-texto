@@ -274,65 +274,72 @@
             100% { opacity: 1; }
         }
 
-        /* Estilos para el navegador integrado */
-        .browser-container {
-            width: 100%;
-            height: 500px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            overflow: hidden;
-            background: white;
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
+        /* ===== ESPEJO REMOTO STYLES ===== */
+        .espejo-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
         }
-        
-        .browser-controls {
-            display: flex;
-            background: rgba(0, 0, 0, 0.8);
-            padding: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        .espejo-box h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--success);
         }
-        
-        .browser-url {
-            flex: 1;
-            padding: 8px 12px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.1);
+        .espejo-id {
+            font-size: 18px;
+            color: var(--success);
+            font-weight: bold;
+            word-break: break-all;
+        }
+        .espejo-input {
+            padding: 8px;
+            width: 60%;
+            font-size: 14px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 5px;
             color: var(--light);
-            margin: 0 10px;
         }
-        
-        .browser-btn {
+        .espejo-btn {
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
             background: var(--primary);
             color: white;
             border: none;
             border-radius: 5px;
-            padding: 8px 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            font-weight: bold;
+            transition: opacity 0.2s;
         }
-        
-        .browser-btn:hover {
-            background: #3a56d4;
-        }
-        
-        .browser-frame {
+        .espejo-btn:hover { opacity: 0.85; }
+        .espejo-btn-success { background: #28a745; }
+        .espejo-btn-danger { background: #dc3545; }
+        .espejo-textarea {
             width: 100%;
-            flex-grow: 1;
-            border: none;
+            height: 200px;
+            font-size: 16px;
+            box-sizing: border-box;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 5px;
+            color: var(--light);
+            resize: vertical;
         }
-        
-        .transfer-controls {
+        .espejo-estado {
+            font-weight: bold;
+            color: #888;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        .espejo-botones {
+            margin-top: 10px;
             display: flex;
             gap: 10px;
-            margin-top: 15px;
-            flex-wrap: wrap;
         }
-        
+
         .agent-flow {
             display: flex;
             align-items: center;
@@ -363,29 +370,6 @@
             .main-content {
                 grid-template-columns: 1fr;
             }
-            
-            .browser-container {
-                height: 400px;
-            }
-        }
-
-        .copy-section {
-            margin-top: 20px;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-        }
-        
-        .copy-textarea {
-            width: 100%;
-            min-height: 80px;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 5px;
-            padding: 10px;
-            color: var(--light);
-            resize: vertical;
-            margin-bottom: 10px;
         }
 
         /* ===== LOGIN OVERLAY ===== */
@@ -496,110 +480,7 @@
             display: none;
         }
 
-        /* ===== PROMPTS SECTION ===== */
-        .prompts-section {
-            margin-bottom: 30px;
-        }
 
-        .prompts-title {
-            font-size: 1.6rem;
-            color: var(--success);
-            margin-bottom: 6px;
-        }
-
-        .prompts-subtitle {
-            opacity: 0.7;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-
-        .prompts-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        @media (max-width: 768px) {
-            .prompts-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .prompt-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-        }
-
-        .prompt-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 18px;
-            background: rgba(0,0,0,0.25);
-            flex-wrap: wrap;
-        }
-
-        .prompt-badge {
-            background: var(--primary);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-            white-space: nowrap;
-        }
-
-        .prompt-label {
-            flex: 1;
-            font-size: 0.9rem;
-            font-weight: 600;
-            opacity: 0.9;
-        }
-
-        .copy-btn {
-            background: var(--success);
-            color: var(--dark);
-            border: none;
-            border-radius: 8px;
-            padding: 8px 16px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            white-space: nowrap;
-        }
-
-        .copy-btn:hover {
-            background: #3bb4d8;
-            transform: translateY(-1px);
-        }
-
-        .copy-btn.copied {
-            background: #4caf50;
-            color: white;
-        }
-
-        .prompt-body {
-            padding: 18px;
-            font-size: 0.82rem;
-            line-height: 1.7;
-            color: rgba(241, 250, 238, 0.85);
-            white-space: pre-wrap;
-            max-height: 220px;
-            overflow-y: auto;
-            background: rgba(0,0,0,0.15);
-        }
-
-        .prompt-body::-webkit-scrollbar {
-            width: 5px;
-        }
-        .prompt-body::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 10px;
-        }
     </style>
 </head>
 <body>
@@ -681,142 +562,46 @@
                     Haz clic en "Permitir Acceso al Micrófono" para activar el reconocimiento de voz.
                 </div>
 
-                <div class="copy-section">
-                    <h4 style="margin-bottom: 10px; color: var(--success);">
-                        <i>📥</i> Pegar desde el navegador
-                    </h4>
-                    <textarea class="copy-textarea" id="fromAIArea" 
-                              placeholder="Pega aquí texto desde el navegador..."></textarea>
-                    <div class="transfer-controls">
-                        <button class="btn btn-primary" id="pasteToInputBtn">
-                            <i>📥</i> Pegar en Entrada
-                        </button>
-                        <button class="btn" id="clearFromAIBtn" style="background: #6c757d; color: white;">
-                            <i>🗑️</i> Limpiar
-                        </button>
-                    </div>
-                </div>
+
             </div>
             
-            <!-- Panel derecho: Navegador integrado -->
+            <!-- Panel derecho: Espejo Remoto -->
             <div class="panel">
-                <h2><i>🌐</i> Navegador Integrado</h2>
-                
-                <div class="browser-container">
-                    <div class="browser-controls">
-                        <button class="browser-btn" id="browserBackBtn">
-                            <i>◀</i> Atrás
-                        </button>
-                        <button class="browser-btn" id="browserForwardBtn">
-                            <i>▶</i> Adelante
-                        </button>
-                        <button class="browser-btn" id="browserRefreshBtn">
-                            <i>↻</i> Actualizar
-                        </button>
-                        <input type="text" class="browser-url" id="browserUrl" 
-                               value="https://www.kimi.com" placeholder="https://...">
-                        <button class="browser-btn" id="browserGoBtn">
-                            <i>🚀</i> Ir
-                        </button>
+                <h2><i>🪞</i> Editor</h2>
+
+                <div class="espejo-box">
+                    <h3>Tu ID:</h3>
+                    <p class="espejo-id" id="miId">Conectando...</p>
+                </div>
+
+                <div class="espejo-box">
+                    <h3>Conectar con otro ID:</h3>
+                    <input type="text" class="espejo-input" id="idAmigo" placeholder="Pega el ID de tu amigo aquí">
+                    <button class="espejo-btn espejo-btn-success" onclick="conectar()">Conectar</button>
+                    <p class="espejo-estado" id="estado">Desconectado</p>
+                </div>
+
+                <div class="espejo-box">
+                    <h3>Espacio de Escritura Espejo</h3>
+                    <textarea class="espejo-textarea" id="texto" placeholder="Escribe aquí y se verá en la otra pantalla..."></textarea>
+                    <div class="espejo-botones">
+                        <button class="espejo-btn" id="btnCopiar" onclick="copiarTexto()">📋 Copiar</button>
+                        <button class="espejo-btn espejo-btn-danger" id="btnLimpiar" onclick="limpiarTexto()">🗑️ Limpiar</button>
                     </div>
-                    <iframe class="browser-frame" id="browserFrame" src="https://www.kimi.com"
-                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-                </div>
-                
-                <div class="controls">
-                    <button class="btn btn-success" id="pasteToAIBtn">
-                        <i>📤</i> Pegar en la IA
-                    </button>
-                    <button class="btn btn-primary" id="copyFromAIBtn">
-                        <i>📥</i> Copiar desde la IA
-                    </button>
-                </div>
-                
-                <div class="status idle" id="browserStatus">
-                    Ingresa la URL de tu IA favorita en la barra de direcciones y presiona Ir.
                 </div>
             </div>
         </div>
         
-        <!-- SECCIÓN DE PROMPTS INFORMATIVOS -->
-        <div class="prompts-section">
-            <h2 class="prompts-title">📋 Prompts Rápidos</h2>
-            <p class="prompts-subtitle">Copia el prompt que necesites con un solo clic y pégalo en la IA</p>
 
-            <div class="prompts-grid">
-
-                <!-- Prompt 1 -->
-                <div class="prompt-card">
-                    <div class="prompt-header">
-                        <span class="prompt-badge">Prompt 1</span>
-                        <span class="prompt-label">Soporte Contable — Resumen de Llamada</span>
-                        <button class="copy-btn" onclick="copyPrompt('prompt1', this)">
-                            📋 Copiar
-                        </button>
-                    </div>
-                    <div class="prompt-body" id="prompt1">eres un asistente especializado en soporte contable aplicado a procesos de producción.
-Recibirás la transcripción de mi voz durante una llamada con un cliente.
-Debes ignorar completamente saludos, muletillas y expresiones de cortesía como "okey", "sí señora", "permíteme", "gracias", etc.
-Tu tarea es:
-✅ Identificar únicamente los conceptos técnicos y relevantes (ejemplo: nota de producción, producto terminado, movimiento débito, contrapartida, cuenta asociada, etc.).
-✅ Detectar la palabra "Sigo" y reemplazarla siempre por "Siigo".
-✅ Nunca utilizar la palabra "eliminar" ni ningún sinónimo.
-✅ No registrar números de documentos, facturas, referencias u otros códigos específicos; siempre generalizar NO SE DEBE EN LA TRANSCRICION ESPECIFICAR NUMERO DE FACTURAS O CONSECUTIVOS O ALGO EN ESPECIFICO SIEMPRE GENERALIZAR EJEMPLO: FACTURA 001-200 RESPUESTA FACTURA DE VENTA, recuerda que hay que cumplir con la política de protección de datos en Colombia.
-✅ No redactar en primera persona: siempre se debe consignar que se le da instrucciones al cliente para que ejecute la acción.
-✅ No incluir explicaciones adicionales ni información de otros casos: limitarse exclusivamente al contenido de la transcripción.
-✅ Generar un resumen estructurado con el siguiente formato:
-CASO: [título breve del problema]
-MOTIVO DE LLAMADA: [razón principal de la consulta, según lo narrado]
-PROCESO REALIZADO: [acciones o pasos que se le indicaron al cliente]
-SOLUCIÓN DADA AL CLIENTE: [qué recomendación o resolución se proporcionó].
-➝ Al final de este apartado, añadir siempre: "Se le recomienda ingresar al portal de cliente y se le dejan las guías."
-La redacción debe ser técnica, profesional, clara y concisa, como si fuera un registro interno.
-Si algún punto no está definido en la transcripción, se debe consignar: "No se especifica".
-Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo" para esperar la siguiente transcripción de voz.</div>
-                </div>
-
-                <!-- Prompt 2 -->
-                <div class="prompt-card">
-                    <div class="prompt-header">
-                        <span class="prompt-badge">Prompt 2</span>
-                        <span class="prompt-label">Soporte Contable — Reporte de Error</span>
-                        <button class="copy-btn" onclick="copyPrompt('prompt2', this)">
-                            📋 Copiar
-                        </button>
-                    </div>
-                    <div class="prompt-body" id="prompt2">Eres un asistente especializado en soporte contable aplicado a procesos de producción.
-Recibirás la transcripción de mi voz durante una llamada con un cliente.
-Debes ignorar completamente saludos, muletillas y expresiones de cortesía como "okey", "sí señora", "permíteme", "gracias", etc.
-Tu tarea es:
-✅ Identificar únicamente los conceptos técnicos y relevantes (ejemplo: nota de producción, producto terminado, movimiento débito, contrapartida, cuenta asociada, etc.).
-✅ Detectar la palabra "Sigo" y reemplazarla siempre por "Siigo".
-✅ Nunca utilizar la palabra "eliminar" ni ningún sinónimo.
-✅ No registrar números de documentos, facturas, referencias u otros códigos específicos; siempre generalizar.
-✅ No redactar en primera persona: siempre se debe consignar que se le da instrucciones al cliente para que ejecute la acción.
-✅ No incluir explicaciones adicionales ni información de otros casos: limitarse exclusivamente al contenido de la transcripción.
-✅ Generar un resumen estructurado con el siguiente formato:
-Quien autoriza a reportar: dejarlo en blanco
-Versión Aplicativo (PYME - ILIMITADA)
-Datos Actualizados de la Empresa:
-¿Qué Pasa? Set de prueba aceptado por la DIAN pero aparece "rechazado" en Siigo – Software ID no autorizado, El cliente finalizó el set de prueba; la DIAN lo marca "aceptado", pero Siigo lo muestra "rechazado" con el mensaje "Software ID no autorizado para enviar documentos del set de pruebas"
-¿Que hicimos?: Se identificó que el Software ID registrado en Siigo no coincide con el generado en la DIAN.
-Se levantó reporte interno con número para que el área técnica compare la información contra la DIAN y, de ser necesario, asigne el ID correcto o la cliente genere un nuevo set de pruebas.
-Se le sugiere, como alternativa inmediata, generar un nuevo set de pruebas y eliminar el actual, previa confirmación del especialista.
-¿Qué espero?: que se pueda aprobar el set de pruebas y que pueda terminar el proceso de habilitación de FE
-Se replica el error en otra base de datos: ( No)
-Adjunto evidencias: (Si)
-Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo" para esperar la siguiente transcripción de voz.</div>
-                </div>
-
-            </div>
-        </div>
 
         <div class="footer">
-            <p>Conversor de Voz a Texto con Navegador Integrado | Flujo de trabajo simplificado</p>
+            <p>Conversor de Voz a Texto + Espejo Remoto | Flujo de trabajo simplificado</p>
         </div>
     </div>
     </div> <!-- /appContent -->
 
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    
     <script>
         // ===== LOGIN =====
         const VALID_USER = 'alejo890830';
@@ -847,22 +632,6 @@ Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo
         loginPass.addEventListener('keypress', e => { if (e.key === 'Enter') doLogin(); });
         loginUser.addEventListener('keypress', e => { if (e.key === 'Enter') loginPass.focus(); });
 
-        // ===== COPIAR PROMPT =====
-        function copyPrompt(id, btn) {
-            const text = document.getElementById(id).innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                btn.textContent = '✅ Copiado';
-                btn.classList.add('copied');
-                setTimeout(() => {
-                    btn.textContent = '📋 Copiar';
-                    btn.classList.remove('copied');
-                }, 2000);
-            }).catch(() => {
-                btn.textContent = '❌ Error';
-                setTimeout(() => { btn.textContent = '📋 Copiar'; }, 2000);
-            });
-        }
-
         // ===== ELEMENTOS DOM PRINCIPALES =====
         const recordBtn = document.getElementById('recordBtn');
         const stopBtn = document.getElementById('stopBtn');
@@ -873,22 +642,6 @@ Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo
         const visualizer = document.getElementById('visualizer');
         const permissionNotice = document.getElementById('permissionNotice');
         const requestPermissionBtn = document.getElementById('requestPermissionBtn');
-        
-        // Elementos del navegador integrado
-        const browserFrame = document.getElementById('browserFrame');
-        const browserUrl = document.getElementById('browserUrl');
-        const browserBackBtn = document.getElementById('browserBackBtn');
-        const browserForwardBtn = document.getElementById('browserForwardBtn');
-        const browserRefreshBtn = document.getElementById('browserRefreshBtn');
-        const browserGoBtn = document.getElementById('browserGoBtn');
-        const browserStatus = document.getElementById('browserStatus');
-        
-        // Elementos de transferencia de texto
-        const fromAIArea = document.getElementById('fromAIArea');
-        const pasteToInputBtn = document.getElementById('pasteToInputBtn');
-        const clearFromAIBtn = document.getElementById('clearFromAIBtn');
-        const pasteToAIBtn = document.getElementById('pasteToAIBtn');
-        const copyFromAIBtn = document.getElementById('copyFromAIBtn');
         
         // Variables para el reconocimiento de voz
         let recognition;
@@ -917,124 +670,21 @@ Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo
             copyToAIBtn.addEventListener('click', copyToAI);
             clearBtn.addEventListener('click', clearInput);
             requestPermissionBtn.addEventListener('click', requestMicrophonePermission);
-            
-            // Navegador integrado
-            browserBackBtn.addEventListener('click', goBack);
-            browserForwardBtn.addEventListener('click', goForward);
-            browserRefreshBtn.addEventListener('click', refreshBrowser);
-            browserGoBtn.addEventListener('click', goToUrl);
-            browserUrl.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') goToUrl();
-            });
-            
-            // Actualizar URL cuando cambie el frame
-            browserFrame.addEventListener('load', function() {
-                if (browserFrame.src && browserFrame.src !== 'about:blank') {
-                    browserUrl.value = browserFrame.src;
-                }
-            });
-            
-            // Transferencia de texto
-            pasteToInputBtn.addEventListener('click', pasteToInput);
-            clearFromAIBtn.addEventListener('click', clearFromAI);
-            pasteToAIBtn.addEventListener('click', pasteToAI);
-            copyFromAIBtn.addEventListener('click', copyFromAI);
-        }
-        
-        // ===== FUNCIONALIDAD DEL NAVEGADOR =====
-        function goBack() {
-            try {
-                browserFrame.contentWindow.history.back();
-            } catch (error) {
-                browserStatus.textContent = 'No se puede retroceder';
-                browserStatus.className = 'status error';
-            }
-        }
-        
-        function goForward() {
-            try {
-                browserFrame.contentWindow.history.forward();
-            } catch (error) {
-                browserStatus.textContent = 'No se puede avanzar';
-                browserStatus.className = 'status error';
-            }
-        }
-        
-        function refreshBrowser() {
-            browserFrame.src = browserFrame.src;
-            browserStatus.textContent = 'Página actualizada';
-            browserStatus.className = 'status received';
-        }
-        
-        function goToUrl() {
-            let url = browserUrl.value.trim();
-            if (!url) return;
-            if (!url.startsWith('http')) {
-                url = 'https://' + url;
-            }
-            browserFrame.src = url;
-            browserUrl.value = url;
-            browserStatus.textContent = 'Cargando...';
-            browserStatus.className = 'status received';
         }
         
         // ===== TRANSFERENCIA DE TEXTO =====
         function copyToAI() {
             if (inputText.value.trim()) {
-                navigator.clipboard.writeText(inputText.value).then(() => {
-                    inputStatus.textContent = 'Texto copiado al portapapeles. Ahora puedes pegarlo en la IA.';
-                    inputStatus.className = 'status received';
-                    
-                    setTimeout(() => {
-                        browserStatus.textContent = 'Texto copiado. Haz clic en "Pegar en la IA" o pégalo manualmente (Ctrl+V) en el chat.';
-                        browserStatus.className = 'status received';
-                    }, 500);
-                });
+                document.getElementById('texto').value = inputText.value;
+                inputStatus.textContent = 'Texto enviado al Editor Espejo';
+                inputStatus.className = 'status received';
+                if (conn && conn.open) {
+                    conn.send(inputText.value);
+                }
             } else {
                 inputStatus.textContent = 'No hay texto para copiar';
                 inputStatus.className = 'status error';
             }
-        }
-        
-        function pasteToInput() {
-            if (fromAIArea.value.trim()) {
-                inputText.value = fromAIArea.value;
-                inputStatus.textContent = 'Texto pegado desde el navegador';
-                inputStatus.className = 'status received';
-            } else {
-                inputStatus.textContent = 'No hay texto en el área del navegador';
-                inputStatus.className = 'status error';
-            }
-        }
-        
-        function clearFromAI() {
-            fromAIArea.value = '';
-        }
-        
-        function pasteToAI() {
-            try {
-                browserFrame.focus();
-                browserStatus.innerHTML = `
-                    <strong>Para pegar en la IA:</strong><br>
-                    1. Haz clic en el área de chat del navegador<br>
-                    2. Pega con Ctrl+V o click derecho → Pegar<br>
-                    3. El texto está en tu portapapeles
-                `;
-                browserStatus.className = 'status received';
-            } catch (error) {
-                browserStatus.textContent = 'Usa Ctrl+V para pegar manualmente en el chat';
-                browserStatus.className = 'status received';
-            }
-        }
-        
-        function copyFromAI() {
-            browserStatus.innerHTML = `
-                <strong>Para copiar desde la IA:</strong><br>
-                1. Selecciona el texto de respuesta en el navegador<br>
-                2. Cópialo con Ctrl+C o click derecho → Copiar<br>
-                3. Pégalo en el área "Pegar desde el navegador" a la izquierda
-            `;
-            browserStatus.className = 'status received';
         }
         
         // ===== RECONOCIMIENTO DE VOZ =====
@@ -1221,6 +871,85 @@ Finalmente, después de entregar el resumen, debes colocarte en estado de "Listo
             finalTranscript = '';
             inputStatus.textContent = 'Texto limpiado. Listo para grabar.';
             inputStatus.className = 'status idle';
+        }
+
+        // ===== ESPEJO REMOTO - PEERJS =====
+        const texto = document.getElementById('texto');
+        let peer, conn;
+
+        function generarIdCorto() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        function iniciarPeer(id) {
+            peer = new Peer(id);
+            peer.on('open', id => {
+                document.getElementById('miId').innerText = id;
+            });
+            peer.on('error', err => {
+                if (err.type === 'unavailable-id') {
+                    iniciarPeer(generarIdCorto());
+                } else {
+                    console.error(err);
+                }
+            });
+            peer.on('connection', connection => {
+                conn = connection;
+                configurarConexion();
+            });
+        }
+
+        iniciarPeer(generarIdCorto());
+
+        peer.on('connection', connection => {
+            conn = connection;
+            configurarConexion();
+        });
+
+        function conectar() {
+            const idAmigo = document.getElementById('idAmigo').value.trim();
+            if (!idAmigo) return alert("Por favor, pon un ID");
+            conn = peer.connect(idAmigo);
+            configurarConexion();
+        }
+
+        function configurarConexion() {
+            conn.on('open', () => {
+                document.getElementById('estado').innerText = "✅ Conectado";
+                document.getElementById('estado').style.color = "#4cc9f0";
+            });
+
+            conn.on('data', data => {
+                if (texto.value !== data) {
+                    texto.value = data;
+                }
+            });
+
+            conn.on('close', () => {
+                document.getElementById('estado').innerText = "Desconectado";
+                document.getElementById('estado').style.color = "#888";
+            });
+        }
+
+        texto.addEventListener('input', () => {
+            if (conn && conn.open) {
+                conn.send(texto.value);
+            }
+        });
+
+        function copiarTexto() {
+            const btn = document.getElementById('btnCopiar');
+            navigator.clipboard.writeText(texto.value).then(() => {
+                btn.innerText = "✅ Copiado";
+                setTimeout(() => btn.innerText = "📋 Copiar", 1500);
+            });
+        }
+
+        function limpiarTexto() {
+            texto.value = '';
+            if (conn && conn.open) {
+                conn.send('');
+            }
         }
     </script>
 </body>
